@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClickAds — Advertising, Tasks, Wallet & Marketplace | Asaba, Nigeria</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563EB;
+            --primary-light: #3B82F6;
+            --primary-dark: #1D4ED8;
+            --primary-darker: #1E3A8A;
+            --secondary: #0F172A;
+            --accent: #06B6D4;
+            --accent-light: #E0F7FA;
+            --bg: #F0F7FF;
+            --card-bg: #FFFFFF;
+            --text: #0F172A;
+            --text-light: #64748B;
+            --text-muted: #94A3B8;
+            --border: #E2E8F0;
+            --gradient: linear-gradient(135deg, #2563EB 0%, #3B82F6 50%, #06B6D4 100%);
+            --gradient-dark: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+            --shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.1), 0 2px 4px -1px rgba(37, 99, 235, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(37, 99, 235, 0.15), 0 10px 10px -5px rgba(37, 99, 235, 0.1);
+            --shadow-xl: 0 25px 50px -12px rgba(37, 99, 235, 0.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', sans-serif; font-weight: 700; }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled { box-shadow: var(--shadow); }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        .logo-icon {
+            width: 42px; height: 42px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+        .logo-text span { color: var(--primary); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta { display: flex; gap: 1rem; }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+        }
+        .btn-dark {
+            background: var(--gradient-dark);
+            color: white;
+        }
+        .btn-dark:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 140px 2rem 100px;
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+        .hero-title .highlight {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+        }
+        .stat-item { text-align: left; }
+        .stat-number {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+        .hero-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border);
+        }
+        .dashboard-preview {
+            background: var(--secondary);
+            border-radius: 16px;
+            padding: 1.5rem;
+            color: white;
+        }
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .dash-title { font-size: 0.9rem; opacity: 0.7; }
+        .dash-balance { font-size: 1.8rem; font-weight: 700; }
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .dash-stat {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+        .dash-stat-label { font-size: 0.75rem; opacity: 0.6; margin-bottom: 0.25rem; }
+        .dash-stat-value { font-size: 1.2rem; font-weight: 700; }
+        .dash-chart {
+            height: 60px;
+            background: rgba(37, 99, 235, 0.2);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        .dash-chart::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 40%;
+            background: var(--primary);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        .floating-card-1 { top: -20px; right: -20px; animation-delay: 0s; }
+        .floating-card-2 { bottom: 30px; left: -30px; animation-delay: 1.5s; }
+        .floating-icon {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+        .floating-icon.green { background: #E0F7FA; color: var(--accent); }
+        .floating-icon.blue { background: #EFF6FF; color: var(--primary); }
+        .floating-text { font-size: 0.85rem; font-weight: 600; }
+        .floating-sub { font-size: 0.75rem; color: var(--text-light); }
+
+        /* ===== DOWNLOAD SECTION ===== */
+        .download-section {
+            padding: 100px 2rem;
+            background: var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+        .download-section::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .download-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        .download-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+        .download-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-8px);
+            border-color: rgba(37, 99, 235, 0.3);
+        }
+        .download-icon {
+            width: 64px; height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin: 0 auto 1.5rem;
+        }
+        .download-icon.advertising { background: rgba(37, 99, 235, 0.2); color: var(--primary-light); }
+        .download-icon.tasks { background: rgba(6, 182, 212, 0.2); color: var(--accent); }
+        .download-icon.wallet { background: rgba(139, 92, 246, 0.2); color: #A78BFA; }
+        .download-icon.marketplace { background: rgba(59, 130, 246, 0.2); color: #60A5FA; }
+
+        .download-card h3 {
+            color: white;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        .download-card p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+        .download-badges {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .download-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .download-badge.primary {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+        .download-badge.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+        .download-badge.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .download-badge.secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .download-badge i { font-size: 1rem; }
+
+        .download-meta {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .download-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.75rem;
+            margin: 0 0.5rem;
+        }
+
+        /* ===== FEATURES ===== */
+        .features {
+            padding: 100px 2rem;
+            background: var(--bg);
+        }
+        .features-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+        .feature-icon {
+            width: 56px; height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .feature-icon.advertising { background: #EFF6FF; color: var(--primary); }
+        .feature-icon.tasks { background: #E0F7FA; color: var(--accent); }
+        .feature-icon.wallet { background: #F3E8FF; color: #8B5CF6; }
+        .feature-icon.marketplace { background: #DBEAFE; color: #3B82F6; }
+
+        .feature-card h3 {
+            color: var(--secondary);
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .feature-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        .feature-list li {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            padding: 0.4rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .feature-list li i { color: var(--primary); font-size: 0.7rem; }
+
+        /* ===== HOW IT WORKS ===== */
+        .how-it-works {
+            padding: 100px 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        .step-card {
+            text-align: center;
+            position: relative;
+        }
+        .step-card:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 30px; right: -1rem;
+            width: 2rem; height: 2px;
+            background: var(--border);
+        }
+        .step-number {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+        .step-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+        .step-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* ===== PRICING ===== */
+        .pricing {
+            padding: 100px 2rem;
+            background: var(--bg);
+        }
+        .pricing-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 2px solid var(--border);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        .pricing-card.popular {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-8px);
+        }
+        .popular-badge {
+            position: absolute;
+            top: -12px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient);
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .pricing-name { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        .pricing-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 0.25rem;
+        }
+        .pricing-price span {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+        .pricing-features li {
+            padding: 0.75rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            border-bottom: 1px solid var(--border);
+        }
+        .pricing-features li:last-child { border-bottom: none; }
+        .pricing-features li i { color: var(--primary); }
+        .pricing-features li i.fa-xmark { color: #EF4444; }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            padding: 100px 2rem;
+            background: var(--secondary);
+        }
+        .testimonials-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-4px);
+        }
+        .testimonial-stars {
+            color: #FBBF24;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        .testimonial-text {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .testimonial-avatar {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .testimonial-info h4 { color: white; font-size: 0.95rem; }
+        .testimonial-info p { color: rgba(255, 255, 255, 0.5); font-size: 0.8rem; }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            padding: 100px 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .cta-box {
+            background: var(--gradient);
+            border-radius: 32px;
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -20%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .cta-box h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-box p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-box .btn {
+            position: relative;
+            z-index: 1;
+            background: white;
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+        }
+        .cta-box .btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 60px 2rem 30px;
+        }
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            line-height: 1.7;
+        }
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .footer-social a {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .footer-social a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        .footer-col h4 {
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 0.75rem; }
+        .footer-col a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        .footer-col a:hover { color: var(--primary-light); }
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+        }
+        .footer-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* ===== MOBILE MENU ===== */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 72px; left: 0; right: 0;
+            background: white;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+        .mobile-menu.active {
+            transform: translateY(0);
+            display: block;
+        }
+        .mobile-menu a {
+            display: block;
+            padding: 1rem 0;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 120px;
+            }
+            .hero-desc { margin: 0 auto 2rem; }
+            .hero-cta { justify-content: center; }
+            .hero-stats { justify-content: center; }
+            .hero-visual { display: none; }
+            .download-grid { grid-template-columns: repeat(2, 1fr); }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .steps-grid { grid-template-columns: repeat(2, 1fr); }
+            .step-card:not(:last-child)::after { display: none; }
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 4rem auto 0;
+            }
+            .pricing-card.popular { transform: none; }
+            .pricing-card.popular:hover { transform: translateY(-8px); }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero-title { font-size: 2.5rem; }
+            .download-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .steps-grid { grid-template-columns: 1fr; }
+            .cta-box { padding: 2rem 1.5rem; }
+            .cta-box h2 { font-size: 1.8rem; }
+            .footer-container { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* ===== PARTICLES ===== */
+        .particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: particle-float 15s infinite;
+        }
+        @keyframes particle-float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ===== SECTION HEADER ===== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-label {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .section-desc {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span class="logo-text">Click<span>Ads</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#download">Download</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#" class="btn btn-outline">Sign In</a>
+                <a href="#" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#download">Download</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#" class="btn btn-primary" style="margin-top: 1rem; justify-content: center;">Get Started</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-location-dot"></i>
+                Based in Asaba, Delta State, Nigeria
+            </div>
+            <h1 class="hero-title">
+                Grow Your Business with <span class="highlight">ClickAds</span>
+            </h1>
+            <p class="hero-desc">
+                The all-in-one platform for advertising, task management, secure wallet payments, and a thriving marketplace. Built for Nigerian entrepreneurs.
+            </p>
+            <div class="hero-cta">
+                <a href="#download" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1rem;">
+                    <i class="fa-solid fa-download"></i>
+                    Download Now
+                </a>
+                <a href="#" class="btn btn-outline" style="padding: 1rem 2rem; font-size: 1rem;">
+                    <i class="fa-solid fa-play"></i>
+                    Watch Demo
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">12K+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">₦500M+</div>
+                    <div class="stat-label">Transactions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.9</div>
+                    <div class="stat-label">User Rating</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card">
+                <div class="dashboard-preview">
+                    <div class="dash-header">
+                        <div>
+                            <div class="dash-title">Wallet Balance</div>
+                            <div class="dash-balance">₦245,000.00</div>
+                        </div>
+                        <i class="fa-solid fa-wallet" style="font-size: 1.5rem; opacity: 0.7;"></i>
+                    </div>
+                    <div class="dash-grid">
+                        <div class="dash-stat">
+                            <div class="dash-stat-label">Active Ads</div>
+                            <div class="dash-stat-value">24</div>
+                        </div>
+                        <div class="dash-stat">
+                            <div class="dash-stat-label">Tasks Done</div>
+                            <div class="dash-stat-value">156</div>
+                        </div>
+                        <div class="dash-stat">
+                            <div class="dash-stat-label">Market Sales</div>
+                            <div class="dash-stat-value">89</div>
+                        </div>
+                        <div class="dash-stat">
+                            <div class="dash-stat-label">Earnings</div>
+                            <div class="dash-stat-value">₦89K</div>
+                        </div>
+                    </div>
+                    <div class="dash-chart"></div>
+                </div>
+            </div>
+            <div class="floating-card floating-card-1">
+                <div class="floating-icon green">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <div>
+                    <div class="floating-text">Task Completed</div>
+                    <div class="floating-sub">+₦2,500 earned</div>
+                </div>
+            </div>
+            <div class="floating-card floating-card-2">
+                <div class="floating-icon blue">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <div>
+                    <div class="floating-text">New Ad Campaign</div>
+                    <div class="floating-sub">1,240 views today</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOWNLOAD SECTION -->
+    <section class="download-section" id="download">
+        <div class="download-container">
+            <div class="section-header">
+                <div class="section-label">Download Apps</div>
+                <h2 class="section-title" style="color: white;">Get ClickAds on Your Device</h2>
+                <p class="section-desc" style="color: rgba(255,255,255,0.6);">Download the apps for each service. Available on Android, iOS, Windows, and Mac.</p>
+            </div>
+            <div class="download-grid">
+                <!-- Advertising Download -->
+                <div class="download-card reveal">
+                    <div class="download-icon advertising">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h3>ClickAds Advertising</h3>
+                    <p>Create and manage targeted ad campaigns. Reach your audience across Nigeria.</p>
+                    <div class="download-badges">
+                        <a href="#" class="download-badge primary">
+                            <i class="fa-brands fa-google-play"></i>
+                            Get on Google Play
+                        </a>
+                        <a href="#" class="download-badge secondary">
+                            <i class="fa-brands fa-apple"></i>
+                            Download on App Store
+                        </a>
+                        <a href="#" class="download-badge secondary">
+                            <i class="fa-brands fa-windows"></i>
+                            Download for Windows
+                        </a>
+                        <a href="#" class="download-badge secondary">
+                            <i class="fa-brands fa-apple"></i>
+                            Download for Mac
+                        </a>
+                    </div>
+                    <div class="download-meta">
+                        <span><i class="fa-solid fa-download"></i> 50K+ downloads</span>
+                        <span><i class="fa-solid fa-star"></i> 4.8 rating</span>
+                    </div>
+                </div>
+
+                <!-- Task Management Download -->
+                <div class="download-card reveal">
+                    <div class="download-icon tasks">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h3>ClickAds Tasks</h3>
+                    <p>Organize your workflow with smart task boards and team collaboration tools.</p>
+                    <div class="download-badges">
+                        <a href="#" class="download-badge primary">
+                            <i class="fa-brands fa-google-play"></i>
+                            Get on Google Play
+                        </a>
+                        <a href="#" class="download-badge secondary">
+                            <i class="fa-brands fa-apple"></i>
+                            Download on App Store
+                        </a>
+                        <a href="#" class="download-badge secondary">
+                            <i class="fa-brands fa-windows"></i>
+                            Download for Windows
+                        </a>
+                        <a href="#" class="download-badge secondary">
+                            <i class="fa-brands fa-apple"></i>
+                            Download for Mac
+                        </a>
+                    </div>
+                    <div class="download-meta">
+                        <span><i class="fa-solid fa-download"></i> 35K+ downloads</span>
+                        <span><i class="fa-solid fa-star"></i> 4.7 rating</span>
+                    </div>
+                </div>
+
+                <!-- Wallet Download -->
+                <div class="download-card reveal">
+                    <div class="download-icon wallet">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <h3>ClickAds Wallet</h3>
+                    <p>Secure digital wallet for seamless payments, withdrawals, and transfers.</p>
+                    <div class="download-badges">
+                        <a href="#" class="download-badge primary">
+                            <i class="fa-brands fa-google-play"></i>
+                            Get on Google Play
+                        </a>
+                        <a href="#" class="download-badge secondary">
+                            <i class="fa-brands fa-apple"></i>
+                            Download on App Store
+                        </a>
+                        <a href="#" class="download-badge secondary">
+                            <i class="fa-brands fa-windows"></i>
+                            Download for Windows
+                        </a>
+                        <a href="#" class="download-badge secondary">
+                            <i class="fa-brands fa-apple"></i>
+                            Download for Mac
+                        </a>
+                    </div>
+                    <div class="download-meta">
+                        <span><i class="fa-solid fa-download"></i> 45K+ downloads</span>
+                        <span><i class="fa-solid fa-star"></i> 4.9 rating</span>
+                    </div>
+                </div>
+
+                <!-- Marketplace Download -->
+                <div class="download-card reveal">
+                    <div class="download-icon marketplace">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <h3>ClickAds Marketplace</h3>
+                    <p>Buy and sell products in our vibrant marketplace across Nigeria.</p>
+                    <div class="download-badges">
+                        <a href="#" class="download-badge primary">
+                            <i class="fa-brands fa-google-play"></i>
+                            Get on Google Play
+                        </a>
+                        <a href="#" class="download-badge secondary">
+                            <i class="fa-brands fa-apple"></i>
+                            Download on App Store
+                        </a>
+                        <a href="#" class="download-badge secondary">
+                            <i class="fa-brands fa-windows"></i>
+                            Download for Windows
+                        </a>
+                        <a href="#" class="download-badge secondary">
+                            <i class="fa-brands fa-apple"></i>
+                            Download for Mac
+                        </a>
+                    </div>
+                    <div class="download-meta">
+                        <span><i class="fa-solid fa-download"></i> 60K+ downloads</span>
+                        <span><i class="fa-solid fa-star"></i> 4.8 rating</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="features-container">
+            <div class="section-header reveal">
+                <div class="section-label">Our Platform</div>
+                <h2 class="section-title" style="color: var(--secondary);">Everything You Need in One Place</h2>
+                <p class="section-desc" style="color: var(--text-light);">ClickAds combines four powerful tools to help you advertise, manage tasks, handle payments, and sell products seamlessly.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon advertising">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h3>Advertising</h3>
+                    <p>Create and manage targeted ad campaigns across multiple channels. Reach your ideal audience in Asaba and beyond.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> Targeted campaigns</li>
+                        <li><i class="fa-solid fa-check"></i> Real-time analytics</li>
+                        <li><i class="fa-solid fa-check"></i> Budget optimization</li>
+                        <li><i class="fa-solid fa-check"></i> Multi-platform ads</li>
+                    </ul>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon tasks">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h3>Task Management</h3>
+                    <p>Organize your workflow with smart task boards, deadlines, and team collaboration tools designed for productivity.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> Kanban boards</li>
+                        <li><i class="fa-solid fa-check"></i> Team assignments</li>
+                        <li><i class="fa-solid fa-check"></i> Deadline tracking</li>
+                        <li><i class="fa-solid fa-check"></i> Progress reports</li>
+                    </ul>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon wallet">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <h3>Wallet System</h3>
+                    <p>Secure digital wallet for seamless payments, withdrawals, and transfers. Integrated with Nigerian banks.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> Bank transfers</li>
+                        <li><i class="fa-solid fa-check"></i> Instant withdrawals</li>
+                        <li><i class="fa-solid fa-check"></i> Transaction history</li>
+                        <li><i class="fa-solid fa-check"></i> Secure encryption</li>
+                    </ul>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon marketplace">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <h3>Marketplace</h3>
+                    <p>Buy and sell products in our vibrant marketplace. Connect with buyers and sellers across Nigeria.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> Product listings</li>
+                        <li><i class="fa-solid fa-check"></i> In-app messaging</li>
+                        <li><i class="fa-solid fa-check"></i> Order tracking</li>
+                        <li><i class="fa-solid fa-check"></i> Verified vendors</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-header reveal">
+            <div class="section-label">Simple Process</div>
+            <h2 class="section-title" style="color: var(--secondary);">How ClickAds Works</h2>
+            <p class="section-desc" style="color: var(--text-light);">Get started in minutes and start growing your business today.</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card reveal">
+                <div class="step-number">1</div>
+                <h3>Create Account</h3>
+                <p>Sign up with your email or phone number. Verify your identity in under 2 minutes.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-number">2</div>
+                <h3>Fund Wallet</h3>
+                <p>Add money to your ClickAds wallet via bank transfer, card, or mobile money.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-number">3</div>
+                <h3>Launch Campaigns</h3>
+                <p>Create ads, post tasks, or list products in our marketplace with a few clicks.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-number">4</div>
+                <h3>Grow & Earn</h3>
+                <p>Track performance, complete tasks, make sales, and withdraw your earnings.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="pricing-container">
+            <div class="section-header reveal">
+                <div class="section-label">Pricing</div>
+                <h2 class="section-title" style="color: var(--secondary);">Choose Your Plan</h2>
+                <p class="section-desc" style="color: var(--text-light);">Flexible pricing for businesses of all sizes. Start free and scale as you grow.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <div class="pricing-name">Starter</div>
+                    <div class="pricing-desc">Perfect for individuals trying out ClickAds</div>
+                    <div class="pricing-price">Free<span>/forever</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> 5 Active Ads</li>
+                        <li><i class="fa-solid fa-check"></i> Basic Task Management</li>
+                        <li><i class="fa-solid fa-check"></i> Wallet (₦100K limit)</li>
+                        <li><i class="fa-solid fa-check"></i> 10 Marketplace Listings</li>
+                        <li><i class="fa-solid fa-check"></i> Email Support</li>
+                        <li><i class="fa-solid fa-xmark"></i> Analytics Dashboard</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="width: 100%; justify-content: center;">Get Started</a>
+                </div>
+                <div class="pricing-card popular reveal">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="pricing-name">Business</div>
+                    <div class="pricing-desc">For growing businesses and teams</div>
+                    <div class="pricing-price">₦5,000<span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Unlimited Ads</li>
+                        <li><i class="fa-solid fa-check"></i> Advanced Task Boards</li>
+                        <li><i class="fa-solid fa-check"></i> Wallet (₦5M limit)</li>
+                        <li><i class="fa-solid fa-check"></i> Unlimited Listings</li>
+                        <li><i class="fa-solid fa-check"></i> Priority Support</li>
+                        <li><i class="fa-solid fa-check"></i> Full Analytics</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%; justify-content: center;">Get Started</a>
+                </div>
+                <div class="pricing-card reveal">
+                    <div class="pricing-name">Enterprise</div>
+                    <div class="pricing-desc">For large organizations with custom needs</div>
+                    <div class="pricing-price">Custom<span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Everything in Business</li>
+                        <li><i class="fa-solid fa-check"></i> Dedicated Account Manager</li>
+                        <li><i class="fa-solid fa-check"></i> Unlimited Wallet</li>
+                        <li><i class="fa-solid fa-check"></i> API Access</li>
+                        <li><i class="fa-solid fa-check"></i> 24/7 Phone Support</li>
+                        <li><i class="fa-solid fa-check"></i> Custom Integrations</li>
+                    </ul>
+                    <a href="#" class="btn btn-dark" style="width: 100%; justify-content: center;">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="testimonials-container">
+            <div class="section-header reveal">
+                <div class="section-label">Testimonials</div>
+                <h2 class="section-title">Loved by Nigerian Businesses</h2>
+                <p class="section-desc">See what our users are saying about ClickAds.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"ClickAds transformed how I advertise my fashion store in Asaba. The wallet system makes payments so seamless, and I've seen a 300% increase in sales since joining."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">CN</div>
+                        <div class="testimonial-info">
+                            <h4>Chioma Nwosu</h4>
+                            <p>Fashion Retailer, Asaba</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The task management feature is a game-changer for my team. We handle 50+ client projects monthly and ClickAds keeps everything organized. The marketplace is a bonus!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">EO</div>
+                        <div class="testimonial-info">
+                            <h4>Emeka Obi</h4>
+                            <p>Digital Agency, Lagos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="testimonial-text">"I earn extra income by completing tasks on ClickAds. The wallet withdrawals to my bank are instant. It's the best platform for side hustles in Nigeria right now."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AA</div>
+                        <div class="testimonial-info">
+                            <h4>Amina Abdullahi</h4>
+                            <p>Freelancer, Abuja</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-box reveal">
+            <h2>Ready to Grow Your Business?</h2>
+            <p>Join thousands of Nigerian entrepreneurs using ClickAds to advertise, manage tasks, and sell products.</p>
+            <a href="#download" class="btn">
+                <i class="fa-solid fa-download"></i>
+                Download ClickAds Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <span class="logo-text">Click<span>Ads</span></span>
+                </a>
+                <p>The all-in-one platform for advertising, task management, wallet payments, and marketplace trading. Built for Nigeria, by Nigerians.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#">Advertising</a></li>
+                    <li><a href="#">Task Management</a></li>
+                    <li><a href="#">Wallet</a></li>
+                    <li><a href="#">Marketplace</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:hello@clickads.ng">hello@clickads.ng</a></li>
+                    <li><a href="tel:+2349012345678">+234 901 234 5678</a></li>
+                    <li><a href="#">Asaba, Delta State</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 ClickAds. All rights reserved.</div>
+            <div class="footer-location">
+                <i class="fa-solid fa-location-dot"></i>
+                Asaba, Delta State, Nigeria
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-xmark');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Particle background
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Counter animation for hero stats
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const animateCounter = (el) => {
+            const text = el.textContent;
+            const numMatch = text.match(/[\d,]+/);
+            if (!numMatch) return;
+            const target = parseInt(numMatch[0].replace(/,/g, ''));
+            const suffix = text.replace(numMatch[0], '');
+            const duration = 2000;
+            const start = performance.now();
+            const update = (now) => {
+                const elapsed = now - start;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.floor(target * eased);
+                if (target >= 1000) {
+                    el.textContent = current.toLocaleString() + suffix;
+                } else {
+                    el.textContent = current + suffix;
+                }
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            };
+            requestAnimationFrame(update);
+        };
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        statNumbers.forEach(stat => statsObserver.observe(stat));
+    </script>
+</body>
+</html>
